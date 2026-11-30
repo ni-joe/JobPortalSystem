@@ -1,0 +1,17 @@
+﻿using JobPortalSystem.Domain.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
+{
+   public interface ISignupRepository
+    {
+        Task<SystemUser?> GetSystemUserByEmailAsync(string email);
+
+        Task AddSystemUserAsync(SystemUser user);
+        Task UpdateSystemUserAsync(SystemUser user);
+        Task AddJobSeekerAsync(JobSeeker jobSeeker);
+        Task AddCompanyUserAsync(CompanyUser companyUser);
+    }
+}
