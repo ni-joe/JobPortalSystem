@@ -7,8 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Services\Authuser\DTOs\" />
-    <Folder Include="Services\Authuser\NewFolder\" />
+    <Compile Remove="Services\Authuser\DTOs\**" />
+    <EmbeddedResource Remove="Services\Authuser\DTOs\**" />
+    <None Remove="Services\Authuser\DTOs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Services\Profile\DTOs\" />
     <Folder Include="Services\Profile\Interfaces\" />
     <Folder Include="Services\User\DTOs\" />
