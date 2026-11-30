@@ -1,6 +1,9 @@
-﻿namespace JobPortalSystem.Controllers
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace JobPortalSystem.Controllers
 {
-    public class BaseApiController
+    [Route("api/v1")]
+    public   abstract class BaseApiController<T>: ControllerBase
     {
     }
 }

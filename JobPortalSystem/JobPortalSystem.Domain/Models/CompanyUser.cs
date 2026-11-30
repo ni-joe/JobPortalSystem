@@ -21,6 +21,11 @@ namespace JobPortalSystem.Domain.Models
 
         [Required]
         public Enums.Role Role { get; set; }
+        public Guid SystemUserId { get; set; }
+
+        [ForeignKey(nameof(SystemUserId))]
+        [JsonIgnore]
+        public virtual SystemUser SystemUser { get; set; } = null!;
 
         [MaxLength(100)]
         public string? UserName { get; set; }

@@ -7,12 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Extensions\" />
-    <Folder Include="Services\AuthUser\DTOs\" />
-    <Folder Include="Services\AuthUser\Interfaces\" />
-    <Folder Include="Services\AuthUser\NewFolder\" />
-    <Folder Include="Services\Login\DTOs\" />
-    <Folder Include="Services\Login\Interfaces\" />
+    <Folder Include="Services\Authuser\DTOs\" />
+    <Folder Include="Services\Authuser\NewFolder\" />
     <Folder Include="Services\Profile\DTOs\" />
     <Folder Include="Services\Profile\Interfaces\" />
     <Folder Include="Services\User\DTOs\" />

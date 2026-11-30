@@ -1,10 +1,12 @@
-﻿using System;
+﻿using JobPortalSystem.Domain.Services.Login.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace JobPortalSystem.Domain.Services.Login.Interfaces
 {
-    internal interface ILogin1Service
+  public interface ILogin1Service
     {
+        Task<LoginResponseDto?> LoginAsync(LoginDto dto);
     }
 }

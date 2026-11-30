@@ -4,7 +4,8 @@ using System.Text;
 
 namespace JobPortalSystem.Domain.Services.Authuser.Interfaces
 {
-    internal interface IAuthuserService
+  public interface IAuthuserService
     {
+        string GetUserId();
     }
 }
