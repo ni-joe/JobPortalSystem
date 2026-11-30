@@ -25,10 +25,12 @@
     <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="8.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
+<ItemGroup>
     <Folder Include="APIs\" />
+    <Folder Include="JPSController\Jobseeker\" />
+    <Folder Include="JPSController\Jobprovider\" />
     <Folder Include="Controllers\" />
-  </ItemGroup>
+</ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\JobPortalSystem.Domain\JobPortalSystem.Domain.csproj" />
