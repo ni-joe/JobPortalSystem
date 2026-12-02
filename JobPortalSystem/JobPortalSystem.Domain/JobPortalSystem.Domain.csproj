@@ -5,19 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-<ItemGroup>
-    <Folder Include="Extensions\" />
-    <Folder Include="Helpers\" />
 
+  <ItemGroup>
     <Folder Include="Services\Authuser\DTOs\" />
     <Folder Include="Services\Authuser\NewFolder\" />
-    <Folder Include="Services\AuthUser\Interfaces\" />
-
-    <Folder Include="Services\JobProvider\Interfaces\" />
-
-    <Folder Include="Services\Login\DTOs\" />
-    <Folder Include="Services\Login\Interfaces\" />
-
     <Folder Include="Services\Profile\DTOs\" />
     <Folder Include="Services\Profile\Interfaces\" />
 
