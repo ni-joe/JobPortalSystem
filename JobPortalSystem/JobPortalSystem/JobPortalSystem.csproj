@@ -15,16 +15,22 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="8.0.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.Filters" Version="8.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
+<ItemGroup>
     <Folder Include="APIs\" />
     <Folder Include="JPSController\Jobseeker\" />
     <Folder Include="JPSController\Jobprovider\" />
-  </ItemGroup>
+    <Folder Include="Controllers\" />
+</ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\JobPortalSystem.Domain\JobPortalSystem.Domain.csproj" />
