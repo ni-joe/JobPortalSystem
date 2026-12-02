@@ -27,10 +27,14 @@
 
 <ItemGroup>
     <Folder Include="APIs\" />
+
+  </ItemGroup>
+
     <Folder Include="JPSController\Jobseeker\" />
     <Folder Include="JPSController\Jobprovider\" />
     <Folder Include="Controllers\" />
 </ItemGroup>
+
 
   <ItemGroup>
     <ProjectReference Include="..\JobPortalSystem.Domain\JobPortalSystem.Domain.csproj" />

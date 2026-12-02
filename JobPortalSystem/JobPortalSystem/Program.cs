@@ -1,5 +1,8 @@
 using JobPortalSystem.Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using JobPortalSystem.Domain.Services.JobProvider.DTOs;
+using JobPortalSystem.Domain.Services.JobProvider;
+using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +14,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<IJobPostService, JobPostService>();
 
 builder.Services.AddDbContext<JobPortalSystemWebApiContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
