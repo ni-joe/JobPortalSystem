@@ -27,7 +27,6 @@
 
   <ItemGroup>
     <Folder Include="APIs\" />
-    <Folder Include="Controllers\" />
   </ItemGroup>
 
   <ItemGroup>
