@@ -4,7 +4,7 @@ using System.Text;
 
 namespace JobPortalSystem.Domain.Enums
 {
- public enum Status
+    public enum Status
     {
         PENDING, VERIFIED, SHEDULED, CREATED
     }

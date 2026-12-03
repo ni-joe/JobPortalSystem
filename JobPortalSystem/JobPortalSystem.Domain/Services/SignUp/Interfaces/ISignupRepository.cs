@@ -11,7 +11,7 @@ namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
 
         Task AddSystemUserAsync(SystemUser user);
         Task UpdateSystemUserAsync(SystemUser user);
-        Task AddJobSeekerAsync(JobSeeker jobSeeker);
+        Task AddJobSeekerAsync(JobPortalSystem.Domain.Models.JobSeeker jobSeeker);
         Task AddCompanyUserAsync(CompanyUser companyUser);
     }
 }

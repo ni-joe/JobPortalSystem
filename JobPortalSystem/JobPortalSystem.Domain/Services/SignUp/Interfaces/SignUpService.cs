@@ -47,7 +47,7 @@ namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
             }
 
             // Generate a secure verification token
-            string token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+            string token = RandomNumberGenerator.GetInt32(100000, 1000000).ToString();
 
             // Create SystemUser
             var user = new SystemUser
@@ -176,7 +176,7 @@ namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
             // Create JobSeeker if role is JOB_SEEKER
             if (user.Role == Enums.Role.JOB_SEEKER)
             {
-                var jobSeeker = new JobSeeker
+                var jobSeeker = new JobPortalSystem.Domain.Models.JobSeeker
                 {
                     Id = Guid.NewGuid(),
                     SystemUserId = user.Id,
