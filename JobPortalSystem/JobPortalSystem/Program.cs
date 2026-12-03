@@ -4,10 +4,17 @@ using JobPortalSystem.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.EntityFrameworkCore;
+
+using JobPortalSystem.Domain.Services.JobProvider.DTOs;
+using JobPortalSystem.Domain.Services.JobProvider;
+using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
+
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.Filters;
-using System.Text;
+
+using System.Text
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +26,11 @@ builder.Services.Configure<MailSettings>( builder.Configuration.GetSection("Mail
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddScoped<IJobPostService, JobPostService>();
+
 
 // Swagger
 builder.Services.AddSwaggerGen(options =>

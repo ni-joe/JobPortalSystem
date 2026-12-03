@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,29 +7,24 @@
   </PropertyGroup>
 
 	<ItemGroup>
-		<Folder Include="Extensions\" />
-		<Folder Include="Helpers\" />
+    <Folder Include="Extensions\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Services\Authuser\Interfaces\" />
+    <Folder Include="Services\JobProvider\Interfaces\" />
+    <Folder Include="Services\Login\DTOs\" />
+    <Folder Include="Services\Login\Interfaces\" />
+    <Folder Include="Services\Profile\DTOs\" />
+    <Folder Include="Services\Profile\Interfaces\" />
+    <Folder Include="Services\User\DTOs\" />
+    <Folder Include="Services\User\Interfaces\" />
+</ItemGroup>
 
-		<!--<Folder Include="Services\Authuser\NewFolder\" />!-->
-		<Folder Include="Services\Authuser\Interfaces\" />
+<ItemGroup>
+    <Compile Remove="Services\Authuser\DTOs\**" />
+    <EmbeddedResource Remove="Services\Authuser\DTOs\**" />
+    <None Remove="Services\Authuser\DTOs\**" />
+</ItemGroup>
 
-		<Folder Include="Services\JobProvider\Interfaces\" />
-
-		<Folder Include="Services\Login\DTOs\" />
-		<Folder Include="Services\Login\Interfaces\" />
-
-		<Folder Include="Services\Profile\DTOs\" />
-		<Folder Include="Services\Profile\Interfaces\" />
-
-		<Folder Include="Services\User\DTOs\" />
-		<Folder Include="Services\User\Interfaces\" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<Compile Remove="Services\Authuser\DTOs\**" />
-		<EmbeddedResource Remove="Services\Authuser\DTOs\**" />
-		<None Remove="Services\Authuser\DTOs\**" />
-	</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="AutoMapper" Version="12.0.1" />
