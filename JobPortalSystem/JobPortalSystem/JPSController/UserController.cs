@@ -1,4 +1,5 @@
-﻿using JobPortalSystem.Domain.Services.Authuser.Interfaces;
+﻿using JobPortalSystem.Controllers;
+using JobPortalSystem.Domain.Services.Authuser.Interfaces;
 using JobPortalSystem.Domain.Services.Login.DTOs;
 using JobPortalSystem.Domain.Services.Login.Interfaces;
 using JobPortalSystem.Domain.Services.SignUp.DTOs;
@@ -11,7 +12,7 @@ namespace JobPortalSystem.JPSController
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class UserController : ControllerBase
+    public class UserController : BaseApiController<UserController>
     {
         private readonly ISignUpService _signupService;
         private readonly ILogin1Service _loginService;

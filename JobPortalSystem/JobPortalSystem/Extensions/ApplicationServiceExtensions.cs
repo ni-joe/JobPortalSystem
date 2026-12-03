@@ -1,9 +1,11 @@
 ﻿using JobPortalSystem.Domain.Models;
 using JobPortalSystem.Domain.Services.Authuser.Interfaces;
 using JobPortalSystem.Domain.Services.Email.Interface;
+using JobPortalSystem.Domain.Services.JobPoratl.Interfaces;
+using JobPortalSystem.Domain.Services.JobPortal.Interfaces;
+using JobPortalSystem.Domain.Services.JobSeeker.Interfaces;
 using JobPortalSystem.Domain.Services.Login.Interfaces;
-
-
+using JobPortalSystem.Domain.Services.Profile.Interfaces;
 using JobPortalSystem.Domain.Services.SignUp.Interfaces;
 using Microsoft.EntityFrameworkCore;
 namespace JobPortalSystem.Extensions
@@ -26,6 +28,17 @@ namespace JobPortalSystem.Extensions
 
 
             services.AddHttpContextAccessor();
+            services.AddHttpContextAccessor();
+
+            services.AddScoped<IJobSeekerProfileService, JobSeekerProfileService>();
+
+            services.AddScoped<IJobSeekerProfileRepository, JobSeekerProfileRepository>();
+
+
+
+            services.AddScoped<IJobseekerRepository, JobSeekerRepository>();
+            services.AddScoped<IJobSeekerService, JobSeekerService>();
+
 
             return services;
         }

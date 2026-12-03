@@ -38,7 +38,7 @@ namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
 
             await _context.SaveChangesAsync();
         }
-        public async Task AddJobSeekerAsync(JobSeeker jobSeeker)
+        public async Task AddJobSeekerAsync(JobPortalSystem.Domain.Models.JobSeeker jobSeeker)
         {
             await _context.JobSeekers.AddAsync(jobSeeker);
             await _context.SaveChangesAsync();
