@@ -13,7 +13,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.Filters;
 
-using System.Text
+using System.Text;
 
 
 var builder = WebApplication.CreateBuilder(args);

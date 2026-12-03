@@ -83,6 +83,9 @@ namespace JobPortalSystem.Domain.Migrations
                     b.Property<int>("Role")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("SystemUserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("UserName")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -92,6 +95,9 @@ namespace JobPortalSystem.Domain.Migrations
                     b.HasIndex("Company");
 
                     b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("SystemUserId")
                         .IsUnique();
 
                     b.ToTable("CompanyUsers");
@@ -657,7 +663,15 @@ namespace JobPortalSystem.Domain.Migrations
                         .WithMany("CompanyUsers")
                         .HasForeignKey("Company");
 
+                    b.HasOne("JobPortalSystem.Domain.Models.SystemUser", "SystemUser")
+                        .WithOne("CompanyUser")
+                        .HasForeignKey("JobPortalSystem.Domain.Models.CompanyUser", "SystemUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("CompanyNavigation");
+
+                    b.Navigation("SystemUser");
                 });
 
             modelBuilder.Entity("JobPortalSystem.Domain.Models.Interview", b =>
@@ -960,6 +974,8 @@ namespace JobPortalSystem.Domain.Migrations
             modelBuilder.Entity("JobPortalSystem.Domain.Models.SystemUser", b =>
                 {
                     b.Navigation("AuthUser");
+
+                    b.Navigation("CompanyUser");
                 });
 #pragma warning restore 612, 618
         }

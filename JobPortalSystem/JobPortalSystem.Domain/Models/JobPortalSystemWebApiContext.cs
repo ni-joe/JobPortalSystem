@@ -106,6 +106,15 @@ namespace JobPortalSystem.Domain.Models
                 .WithOne(x => x.AuthUser)
                 .HasForeignKey<AuthUser>(x => x.SystemUserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            // SystemUser -> CompanyUser relationship
+            modelBuilder.Entity<CompanyUser>()
+                .HasOne(x => x.SystemUser)
+                .WithOne(x => x.CompanyUser)
+                .HasForeignKey<CompanyUser>(x => x.SystemUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<CompanyUser>()
+    .HasIndex(x => x.Email)
+    .IsUnique();
         }
     }
 }
