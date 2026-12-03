@@ -31,5 +31,6 @@ namespace JobPortalSystem.Domain.Models
         public DateTime? TokenExpiry { get; set; }
 
         public virtual AuthUser? AuthUser { get; set; }
+        public virtual CompanyUser? CompanyUser { get; set; }
     }
 }
