@@ -39,7 +39,7 @@ namespace JobPortalSystem.Domain.Services.Authuser.Interfaces
 
             return user;
         }
-
+        //Create Token
         public string? CreateToken(AuthUser user)
         {
             if (user == null)
@@ -57,7 +57,7 @@ namespace JobPortalSystem.Domain.Services.Authuser.Interfaces
     {
         new Claim(ClaimTypes.Name, user.SystemUser.FirstName),
         new Claim(ClaimTypes.Email, user.SystemUser.Email),
-        new Claim(ClaimTypes.Sid, user.SystemUser.Id.ToString()),
+        new Claim("UserId", user.SystemUser.Id.ToString()),
         new Claim(ClaimTypes.Role, user.SystemUser.Role.ToString())
     };
 

@@ -1,13 +1,16 @@
 ﻿using JobPortalSystem.Controllers;
 using JobPortalSystem.Domain.Services.Profile.DTOs;
 using JobPortalSystem.Domain.Services.Profile.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace JobPortalSystem.JPSController.Jobseeker
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class JobSeekerProfileController : BaseApiController<JobSeekerProfileController>
     {
         private readonly IJobSeekerProfileService _service;

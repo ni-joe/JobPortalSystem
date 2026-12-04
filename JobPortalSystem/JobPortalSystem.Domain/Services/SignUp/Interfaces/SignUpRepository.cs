@@ -48,5 +48,12 @@ namespace JobPortalSystem.Domain.Services.SignUp.Interfaces
             await _context.CompanyUsers.AddAsync(companyUser);
             await _context.SaveChangesAsync();
         }
+        public async Task<Guid?> GetJobSeekerIdByUserIdAsync(Guid userId)
+        {
+            return await _context.JobSeekers
+                .Where(j => j.SystemUserId == userId)
+                .Select(j => (Guid?)j.Id)
+                .FirstOrDefaultAsync();
+        }
     }
 }
