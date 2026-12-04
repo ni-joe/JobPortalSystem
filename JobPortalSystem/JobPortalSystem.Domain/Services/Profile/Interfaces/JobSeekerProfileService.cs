@@ -2,8 +2,11 @@
 using JobPortalSystem.Domain.Models;
 using JobPortalSystem.Domain.Services.Authuser.Interfaces;
 using JobPortalSystem.Domain.Services.Profile.DTOs;
+using JobPortalSystem.Domain.Services.SignUp.Interfaces;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 using System.Text;
 
 namespace JobPortalSystem.Domain.Services.Profile.Interfaces
@@ -13,24 +16,48 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
         private readonly IJobSeekerProfileRepository _repository;
         private readonly IMapper _mapper;
         private readonly IAuthuserService _authUserService;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly ISignupRepository _signuprepository;
 
-        public JobSeekerProfileService(IJobSeekerProfileRepository repository, IMapper mapper, IAuthuserService authUserService)
+        public JobSeekerProfileService(IJobSeekerProfileRepository repository, IMapper mapper, IAuthuserService authUserService, IHttpContextAccessor httpContextAccessor,ISignupRepository signupRepository)
         {
             _repository = repository;
             _mapper = mapper;
             _authUserService = authUserService;
+            _httpContextAccessor = httpContextAccessor;
+            _signuprepository=signupRepository;
         }
 
         private async Task<Guid> GetCurrentJobSeekerIdAsync()
         {
-            var userId = Guid.Parse(_authUserService.GetUserId());
+            var claims = _httpContextAccessor.HttpContext?
+        .User.Claims.ToList();
 
-            var jobSeekerId = await _repository.GetJobSeekerIdByUserIdAsync(userId);
+            foreach (var claim in claims ?? new List<Claim>())
+            {
+                Console.WriteLine($"Claim Type: {claim.Type}");
+                Console.WriteLine($"Claim Value: {claim.Value}");
+            }
+
+            var userIdClaim = claims?
+                .FirstOrDefault(c => c.Type == "UserId")?.Value;
+
+            if (!Guid.TryParse(userIdClaim, out Guid userId))
+            {
+                throw new Exception(
+                    $"Invalid User ID: {userIdClaim ?? "Claim not found"}");
+            }
+
+            var jobSeekerId = await _signuprepository
+                .GetJobSeekerIdByUserIdAsync(userId);
 
             if (jobSeekerId == null)
+            {
                 throw new Exception("JobSeeker not found.");
+            }
 
             return jobSeekerId.Value;
+
         }
 
         // ========== JOBSEEKER PROFILE ==========

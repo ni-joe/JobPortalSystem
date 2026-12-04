@@ -9,7 +9,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
     {
         // ========== JOBSEEKER PROFILE ==========
         Task<AuthUser?> GetAuthUserBySystemUserIdAsync(Guid userId);
-        Task<Guid?> GetJobSeekerIdByUserIdAsync(Guid userId);
+   
         Task AddProfileAsync(JobSeekerProfile profile);
 
         Task<JobSeekerProfile?> GetJobSeekerProfileByIds(Guid jobseekerId, Guid profileId);

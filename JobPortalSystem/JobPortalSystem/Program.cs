@@ -26,13 +26,11 @@ builder.Services.Configure<MailSettings>( builder.Configuration.GetSection("Mail
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
-
-builder.Services.AddSwaggerGen();
+builder.Services.AddHttpContextAccessor(); // 
 
 builder.Services.AddScoped<IJobPostService, JobPostService>();
 
 
-// Swagger
 builder.Services.AddSwaggerGen(options =>
 {
     options.AddSecurityDefinition("oauth2", new OpenApiSecurityScheme
@@ -45,7 +43,6 @@ builder.Services.AddSwaggerGen(options =>
 
     options.OperationFilter<SecurityRequirementsOperationFilter>();
 });
-
 // Authentication
 var tokenSecret = builder.Configuration["AuthSettings:Token"];
 
@@ -56,11 +53,15 @@ builder.Services.AddAuthentication(
     JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
+        options.MapInboundClaims = false;
+
         options.TokenValidationParameters =
             new TokenValidationParameters
             {
                 ValidateIssuerSigningKey = true,
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenSecret)),
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(tokenSecret)),
+
                 ValidateIssuer = false,
                 ValidateAudience = false,
                 ValidateLifetime = true,
