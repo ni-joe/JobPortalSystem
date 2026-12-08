@@ -3,6 +3,8 @@ using JobPortalSystem.Domain.Services.Authuser.Interfaces;
 using JobPortalSystem.Domain.Services.Email.Interface;
 using JobPortalSystem.Domain.Services.JobPoratl.Interfaces;
 using JobPortalSystem.Domain.Services.JobPortal.Interfaces;
+using JobPortalSystem.Domain.Services.JobProvider;
+using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
 using JobPortalSystem.Domain.Services.JobSeeker.Interfaces;
 using JobPortalSystem.Domain.Services.Login.Interfaces;
 using JobPortalSystem.Domain.Services.Profile.Interfaces;
@@ -38,6 +40,13 @@ namespace JobPortalSystem.Extensions
 
             services.AddScoped<IJobseekerRepository, JobSeekerRepository>();
             services.AddScoped<IJobSeekerService, JobSeekerService>();
+
+
+            //JOB PROVIDER SERVICES
+            services.AddScoped<IJobPostService, JobPostService>();
+            services.AddScoped<IJobProviderCompanyService, JobProviderCompanyService>();
+
+            services.AddScoped<ICompanyUserService, CompanyUserService>();
 
 
             return services;

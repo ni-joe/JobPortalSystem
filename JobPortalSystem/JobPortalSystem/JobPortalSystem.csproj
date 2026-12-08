@@ -28,7 +28,6 @@
 <ItemGroup>
     <Folder Include="JPSController\Jobseeker\" />
     <Folder Include="JPSController\Jobprovider\" />
-    <Folder Include="Controllers\" />
 </ItemGroup>
 
 
