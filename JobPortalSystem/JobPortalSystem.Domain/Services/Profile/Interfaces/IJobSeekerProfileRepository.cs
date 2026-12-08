@@ -19,7 +19,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
         Task<List<JobSeekerProfile>> GetProfilesByJobSeekerIdAsync(Guid jobSeekerId);
 
         Task UpdateJobSeekerProfileAsync(JobSeekerProfile profile);
-
+        Task<JobSeekerProfile?> GetProfileByJobSeekerIdAsync(Guid jobSeekerId);
         Task DeleteProfileAsync(Guid profileId);
         // ========== SKILLS ==========
 

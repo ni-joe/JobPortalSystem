@@ -18,7 +18,7 @@ namespace JobPortalSystem.Domain.Services.Authuser.Interfaces
         {
             var user = _contextAccessor.HttpContext?.User;
 
-            return user?.FindFirst(ClaimTypes.Sid)?.Value ?? string.Empty;
+            return user?.FindFirst("UserId")?.Value ?? string.Empty;
         }
     }
 }
