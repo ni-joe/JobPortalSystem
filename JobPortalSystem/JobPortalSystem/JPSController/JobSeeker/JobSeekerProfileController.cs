@@ -79,18 +79,14 @@ namespace JobPortalSystem.JPSController.Jobseeker
             });
         }
 
-        //// 5. UPLOAD RESUME
-        //[HttpPost("resume")]
-        //public async Task<IActionResult> UploadResume(
-        //    [FromForm] IFormFile file)
-        //{
-        //    await _service.UploadResumeAsync(file);
+        [HttpPost("UploadResume")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UploadResume(  [FromForm] UploadResumeDto dto)
+        {
+            var result = await _service.UploadResumeAsync(dto);
 
-        //    return Ok(new
-        //    {
-        //        message = "Resume uploaded successfully."
-        //    });
-        //}
+            return Ok(result);
+        }
 
         // 6. GET QUALIFICATION
         [HttpGet("Get Qualification/{profileId}")]

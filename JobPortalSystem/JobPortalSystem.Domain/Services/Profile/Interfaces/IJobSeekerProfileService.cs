@@ -57,5 +57,6 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
         Task UpdateResumeAsync(Guid profileId, ResumeDto resume);
 
         Task DeleteResumeAsync(Guid profileId);
+        Task<ResumeResponseDto> UploadResumeAsync(UploadResumeDto dto);
     }
 }

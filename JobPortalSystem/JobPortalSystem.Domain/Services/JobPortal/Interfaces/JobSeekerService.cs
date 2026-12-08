@@ -29,9 +29,18 @@ namespace JobPortalSystem.Domain.Services.JobSeeker.Interfaces
 
         private async Task<Guid> GetCurrentJobSeekerIdAsync()
         {
-            var userId = Guid.Parse(_authuserService.GetUserId());
+            var userIdString = _authuserService.GetUserId();
 
-            var jobSeekerId = await _repository.GetJobSeekerIdByUserIdAsync(userId);
+            Console.WriteLine("User ID from JWT: " + userIdString);
+
+            if (!Guid.TryParse(userIdString, out Guid userId))
+            {
+                throw new Exception(
+                    $"Invalid User ID from JWT: '{userIdString}'");
+            }
+
+            var jobSeekerId = await _repository
+                .GetJobSeekerIdByUserIdAsync(userId);
 
             if (jobSeekerId == null)
             {
@@ -40,8 +49,6 @@ namespace JobPortalSystem.Domain.Services.JobSeeker.Interfaces
 
             return jobSeekerId.Value;
         }
-
-
         // ==========================================
         // JOB SEARCH
         // ==========================================

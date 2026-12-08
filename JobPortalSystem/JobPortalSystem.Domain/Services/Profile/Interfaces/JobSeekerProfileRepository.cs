@@ -1,8 +1,9 @@
 ﻿using JobPortalSystem.Domain.Models;
+using JobPortalSystem.Domain.Services.Profile.DTOs;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Microsoft.EntityFrameworkCore;
 
 namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 {
@@ -30,6 +31,10 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
                 .Where(j => j.SystemUserId == userId)
                 .Select(j => (Guid?)j.Id)
                 .FirstOrDefaultAsync();
+        }
+        public async Task<JobSeekerProfile?> GetProfileByJobSeekerIdAsync( Guid jobSeekerId)
+        {
+            return await _context.JobSeekerProfiles .FirstOrDefaultAsync(p => p.JobSeekerId == jobSeekerId);
         }
         // 1. Add a new JobSeeker Profile
         public async Task AddProfileAsync(JobSeekerProfile profile)
@@ -371,6 +376,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 
             await _context.SaveChangesAsync();
         }
-
+      
+        
     }
 }

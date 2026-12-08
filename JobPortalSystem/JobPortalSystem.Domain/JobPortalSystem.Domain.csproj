@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -13,7 +13,6 @@
     <Folder Include="Services\JobProvider\Interfaces\" />
     <Folder Include="Services\Login\DTOs\" />
     <Folder Include="Services\Login\Interfaces\" />
-    <Folder Include="Services\Profile\DTOs\" />
     <Folder Include="Services\Profile\Interfaces\" />
     <Folder Include="Services\User\DTOs\" />
     <Folder Include="Services\User\Interfaces\" />

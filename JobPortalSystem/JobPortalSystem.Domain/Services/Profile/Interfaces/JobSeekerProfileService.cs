@@ -11,7 +11,7 @@ using System.Text;
 
 namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 {
-   public class JobSeekerProfileService:IJobSeekerProfileService
+    public class JobSeekerProfileService : IJobSeekerProfileService
     {
         private readonly IJobSeekerProfileRepository _repository;
         private readonly IMapper _mapper;
@@ -19,13 +19,13 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly ISignupRepository _signuprepository;
 
-        public JobSeekerProfileService(IJobSeekerProfileRepository repository, IMapper mapper, IAuthuserService authUserService, IHttpContextAccessor httpContextAccessor,ISignupRepository signupRepository)
+        public JobSeekerProfileService(IJobSeekerProfileRepository repository, IMapper mapper, IAuthuserService authUserService, IHttpContextAccessor httpContextAccessor, ISignupRepository signupRepository)
         {
             _repository = repository;
             _mapper = mapper;
             _authUserService = authUserService;
             _httpContextAccessor = httpContextAccessor;
-            _signuprepository=signupRepository;
+            _signuprepository = signupRepository;
         }
 
         private async Task<Guid> GetCurrentJobSeekerIdAsync()
@@ -558,6 +558,55 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
                 throw new Exception("Profile not found.");
 
             await _repository.DeleteResumeAsync(profileId);
+        }
+        public async Task<ResumeResponseDto> UploadResumeAsync(UploadResumeDto dto)
+        {
+            if (dto.File == null || dto.File.Length == 0)
+                throw new Exception("Please select a resume file.");
+
+            // Check file extension
+            var extension = Path.GetExtension(dto.File.FileName)
+                .ToLowerInvariant();
+
+            var allowedExtensions = new[] { ".pdf", ".doc", ".docx" };
+
+            if (!allowedExtensions.Contains(extension))
+                throw new Exception("Only PDF, DOC and DOCX files are allowed.");
+
+            // Maximum file size: 5 MB
+            if (dto.File.Length > 5 * 1024 * 1024)
+                throw new Exception("File size must not exceed 5 MB.");
+
+            // Get current JobSeekerId
+            var jobSeekerId = await GetCurrentJobSeekerIdAsync();
+
+            // Get profile
+            var profile = await _repository
+                .GetProfileByJobSeekerIdAsync(jobSeekerId);
+
+            if (profile == null)
+                throw new Exception("JobSeeker profile not found.");
+
+            // Convert file into byte array
+            using var memoryStream = new MemoryStream();
+
+            await dto.File.CopyToAsync(memoryStream);
+
+            // Create Resume
+            var resume = new Resume
+            {
+                Title = dto.Title,
+                FileData = memoryStream.ToArray()
+            };
+
+            // Save using existing repository method
+            await _repository.AddResumeAsync(profile.Id, resume);
+
+            return new ResumeResponseDto
+            {
+                Id = resume.Id,
+                Title = resume.Title
+            };
         }
     }
 }

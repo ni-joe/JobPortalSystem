@@ -1,18 +1,16 @@
 using JobPortalSystem.Domain.Helpers;
 using JobPortalSystem.Domain.Models;
+using JobPortalSystem.Domain.Services.JobProvider;
+using JobPortalSystem.Domain.Services.JobProvider.DTOs;
+using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
 using JobPortalSystem.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.EntityFrameworkCore;
-
-using JobPortalSystem.Domain.Services.JobProvider.DTOs;
-using JobPortalSystem.Domain.Services.JobProvider;
-using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
-
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.Filters;
-
 using System.Text;
 
 
@@ -89,7 +87,10 @@ builder.Services.AddHttpLogging(logging =>
     logging.RequestBodyLogLimit = 4096;
     logging.ResponseBodyLogLimit = 4096;
 });
-
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 5 * 1024 * 1024; // 5 MB
+});
 var app = builder.Build();
 
 // Middleware
