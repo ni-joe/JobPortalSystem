@@ -10,7 +10,6 @@
     <Folder Include="Extensions\" />
     <Folder Include="Helpers\" />
     <Folder Include="Services\Authuser\Interfaces\" />
-    <Folder Include="Services\JobProvider\Interfaces\" />
     <Folder Include="Services\Login\DTOs\" />
     <Folder Include="Services\Login\Interfaces\" />
     <Folder Include="Services\Profile\Interfaces\" />

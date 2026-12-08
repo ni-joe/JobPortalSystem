@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using JobPortalSystem.Domain.Services.JobProvider.DTOs;
 using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
 
-namespace JobPortalSystem.Controllers
+namespace JobPortalSystem.Controllers.JobProvider
 {
     [Route("api/[controller]")]
     [ApiController]
