@@ -18,6 +18,6 @@ public class InterviewScheduleDto
         public string? MeetingLink { get; set; }
         public string? Notes { get; set; }
 
-        public Status Status { get; set; }
+        //public Status Status { get; set; }
     }
 }

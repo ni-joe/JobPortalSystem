@@ -147,8 +147,7 @@ public class JobSeekerRepository:IJobseekerRepository
         // INTERVIEW SCHEDULE
         // ==========================================
 
-        public async Task<List<Interview>> GetInterviewScheduleAsync(
-            Guid jobSeekerId)
+        public async Task<List<Interview>> GetInterviewScheduleAsync( Guid jobSeekerId)
         {
             return await _context.Interviews
                 .Where(i => i.Interviewee == jobSeekerId)
