@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json;
 
 namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 {
@@ -15,7 +16,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 
         Task<List<JobSeekerProfileDto>> GetMyProfilesAsync();
 
-        Task<JobSeekerProfileDto> UpdateProfileAsync(Guid profileId, ProfileDto dto);
+        Task<JobSeekerProfileDto> UpdateProfileAsync(Guid profileId, UpdateProfileDto dto);
 
         Task DeleteProfileAsync(Guid profileId);
 
@@ -50,11 +51,11 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 
         // ========== RESUME ==========
 
-        Task AddResumeAsync(Guid profileId, ResumeDto resume);
+    
 
         Task<ResumeResponseDto?> GetResumeAsync(Guid profileId);
 
-        Task UpdateResumeAsync(Guid profileId, ResumeDto resume);
+        //Task UpdateResumeAsync(Guid profileId, ResumeDto resume);
 
         Task DeleteResumeAsync(Guid profileId);
         Task<ResumeResponseDto> UploadResumeAsync(UploadResumeDto dto);

@@ -208,8 +208,7 @@ namespace JobPortalSystem.Domain.Services.JobSeeker.Interfaces
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var interviews =
-                await _repository.GetInterviewScheduleAsync(jobSeekerId);
+            var interviews = await _repository.GetInterviewScheduleAsync(jobSeekerId);
 
             return _mapper.Map<List<InterviewScheduleDto>>(interviews);
         }

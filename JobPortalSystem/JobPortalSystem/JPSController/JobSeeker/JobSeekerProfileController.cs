@@ -4,6 +4,8 @@ using JobPortalSystem.Domain.Services.Profile.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
+
 
 
 namespace JobPortalSystem.JPSController.Jobseeker
@@ -52,19 +54,12 @@ namespace JobPortalSystem.JPSController.Jobseeker
         }
 
         //3.UPDATE PROFILE
-        [HttpPut("UpdateProfile/{profileId}")]
-        public async Task<IActionResult> UpdateProfile(Guid profileId, [FromBody] ProfileDto dto)
+        [HttpPatch("UpdateProfile/{profileId}")]
+        public async Task<IActionResult> UpdateProfile(Guid profileId,  [FromBody] UpdateProfileDto dto)
         {
-            if (dto == null)
-                return BadRequest("Profile data is required.");
-
             var result = await _service.UpdateProfileAsync(profileId, dto);
 
-            return Ok(new
-            {
-                message = "Profile updated successfully.",
-                data = result
-            });
+            return Ok(result);
         }
 
         // 4. DELETE PROFILE

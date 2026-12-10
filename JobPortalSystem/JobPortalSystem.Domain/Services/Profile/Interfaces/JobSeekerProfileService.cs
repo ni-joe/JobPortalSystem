@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Text;
+using System.Text.Json;
 
 namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 {
@@ -30,8 +31,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
 
         private async Task<Guid> GetCurrentJobSeekerIdAsync()
         {
-            var claims = _httpContextAccessor.HttpContext?
-        .User.Claims.ToList();
+            var claims = _httpContextAccessor.HttpContext?.User.Claims.ToList();
 
             foreach (var claim in claims ?? new List<Claim>())
             {
@@ -39,17 +39,14 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
                 Console.WriteLine($"Claim Value: {claim.Value}");
             }
 
-            var userIdClaim = claims?
-                .FirstOrDefault(c => c.Type == "UserId")?.Value;
+            var userIdClaim = claims?.FirstOrDefault(c => c.Type == "UserId")?.Value;
 
             if (!Guid.TryParse(userIdClaim, out Guid userId))
             {
-                throw new Exception(
-                    $"Invalid User ID: {userIdClaim ?? "Claim not found"}");
+                throw new Exception( $"Invalid User ID: {userIdClaim ?? "Claim not found"}");
             }
 
-            var jobSeekerId = await _signuprepository
-                .GetJobSeekerIdByUserIdAsync(userId);
+            var jobSeekerId = await _signuprepository .GetJobSeekerIdByUserIdAsync(userId);
 
             if (jobSeekerId == null)
             {
@@ -147,143 +144,136 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
             return _mapper.Map<List<JobSeekerProfileDto>>(profiles);
         }
 
-        public async Task<JobSeekerProfileDto> UpdateProfileAsync(Guid profileId, ProfileDto dto)
+        public async Task<JobSeekerProfileDto> UpdateProfileAsync( Guid profileId, UpdateProfileDto dto)
         {
+            // Get current JobSeekerId
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            // Get existing profile with related data
-            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
+            // Get existing profile
+            var profile = await _repository.GetJobSeekerProfileByIds( jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            // 1. Update basic profile details
-            profile.ProfileName = dto.ProfileName;
-            profile.ProfileSummary = dto.ProfileSummary;
-
-
-            // 2. Update Qualifications
-
-            var qualificationIds = dto.Qualifications
-                .Where(q => q.Id != Guid.Empty)
-                .Select(q => q.Id)
-                .ToList();
-
-            // Remove qualifications not included in request
-            var removedQualifications = profile.Qualifications
-                .Where(q => !qualificationIds.Contains(q.Id))
-                .ToList();
-
-            foreach (var q in removedQualifications)
+            // 1. Update Profile Name
+            if (dto.ProfileName != null)
             {
-                profile.Qualifications.Remove(q);
+                profile.ProfileName = dto.ProfileName;
             }
 
-            foreach (var q in dto.Qualifications)
+            // 2. Update Profile Summary
+            if (dto.ProfileSummary != null)
             {
-                if (q.Id != Guid.Empty)
-                {
-                    // Existing qualification: update
-                    var existingQualification = profile.Qualifications
-                        .FirstOrDefault(x => x.Id == q.Id);
+                profile.ProfileSummary = dto.ProfileSummary;
+            }
 
-                    if (existingQualification == null)
-                        throw new Exception("Invalid qualification ID.");
-
-                    existingQualification.Name = q.Name;
-                    existingQualification.Description = q.Description;
-                }
-                else
+            // 3. Update Qualifications
+            if (dto.Qualifications != null)
+            {
+                foreach (var q in dto.Qualifications)
                 {
-                    // New qualification: add
-                    profile.Qualifications.Add(new Qualification
+                    if (q.Id != Guid.Empty)
                     {
-                        Id = Guid.NewGuid(),
-                        JobseekerProfileId = profile.Id,
-                        Name = q.Name,
-                        Description = q.Description,
-                        JobPostId = null
-                    });
-                }
-            }
+                        // Update existing qualification
+                        var existingQualification = profile.Qualifications
+                            .FirstOrDefault(x => x.Id == q.Id);
 
+                        if (existingQualification == null)
+                            throw new Exception($"Invalid qualification ID: {q.Id}");
 
-            // 3. Update Work Experiences
-
-            var experienceIds = dto.WorkExperiences
-                .Where(w => w.Id.HasValue)
-                .Select(w => w.Id!.Value)
-                .ToList();
-
-            // Remove experiences not included in request
-            var removedExperiences = profile.WorkExperiences.Where(w => !experienceIds.Contains(w.Id)).ToList();
-
-            foreach (var experience in removedExperiences)
-            {
-                profile.WorkExperiences.Remove(experience);
-            }
-
-            foreach (var w in dto.WorkExperiences)
-            {
-                if (w.Id.HasValue)
-                {
-                    // Existing experience: update
-                    var existingExperience = profile.WorkExperiences
-                        .FirstOrDefault(x => x.Id == w.Id.Value);
-
-                    if (existingExperience == null)
-                        throw new Exception("Invalid work experience ID.");
-
-                    existingExperience.JobTitle = w.JobTitle;
-                    existingExperience.CompanyName = w.CompanyName;
-                    existingExperience.Summary = w.Summary;
-                    existingExperience.ServiceStart = w.ServiceStart;
-                    existingExperience.ServiceEnd = w.ServiceEnd;
-                }
-                else
-                {
-                    // New experience: add
-                    profile.WorkExperiences.Add(new WorkExperience
+                        existingQualification.Name = q.Name;
+                        existingQualification.Description = q.Description;
+                    }
+                    else
                     {
-                        Id = Guid.NewGuid(),
-                        JobSeekerProfileId = profile.Id,
-                        JobTitle = w.JobTitle,
-                        CompanyName = w.CompanyName,
-                        Summary = w.Summary,
-                        ServiceStart = w.ServiceStart,
-                        ServiceEnd = w.ServiceEnd
-                    });
+                        // Add new qualification
+                        profile.Qualifications.Add(new Qualification
+                        {
+                            Id = Guid.NewGuid(),
+                            JobseekerProfileId = profile.Id,
+                            Name = q.Name,
+                            Description = q.Description,
+                            JobPostId = null
+                        });
+                    }
                 }
             }
 
-
-            // 4. Update Skills
-
-            var distinctSkillIds = dto.SkillIds.Distinct().ToList();
-
-            var skills = await _repository.GetSkillsByIdsAsync(distinctSkillIds);
-
-            if (skills.Count != distinctSkillIds.Count)
-                throw new Exception("One or more selected skills are invalid.");
-
-            profile.JobSeekerProfileSkills.Clear();
-
-            foreach (var skill in skills)
+            // 4. Update Work Experiences
+            if (dto.WorkExperiences != null)
             {
-                profile.JobSeekerProfileSkills.Add(new JobSeekerProfileSkill
+                var experienceIds = dto.WorkExperiences .Where(w => w.Id.HasValue) .Select(w => w.Id!.Value) .ToList();
+
+                // Remove experiences not included
+                var removedExperiences = profile.WorkExperiences .Where(w => !experienceIds.Contains(w.Id)) .ToList();
+
+                foreach (var experience in removedExperiences)
                 {
-                    Id = Guid.NewGuid(),
-                    JobSeekerProfileId = profile.Id,
-                    SkillId = skill.Id,
-                    Skill = skill
-                });
+                    profile.WorkExperiences.Remove(experience);
+                }
+
+                foreach (var w in dto.WorkExperiences)
+                {
+                    if (w.Id.HasValue)
+                    {
+                        // Update existing experience
+                        var existingExperience = profile.WorkExperiences  .FirstOrDefault(x => x.Id == w.Id.Value);
+
+                        if (existingExperience == null)
+                            throw new Exception("Invalid work experience ID.");
+
+                        existingExperience.JobTitle = w.JobTitle;
+                        existingExperience.CompanyName = w.CompanyName;
+                        existingExperience.Summary = w.Summary;
+                        existingExperience.ServiceStart = w.ServiceStart;
+                        existingExperience.ServiceEnd = w.ServiceEnd;
+                    }
+                    else
+                    {
+                        // Add new experience
+                        profile.WorkExperiences.Add(new WorkExperience
+                        {
+                            Id = Guid.NewGuid(),
+                            JobSeekerProfileId = profile.Id,
+                            JobTitle = w.JobTitle,
+                            CompanyName = w.CompanyName,
+                            Summary = w.Summary,
+                            ServiceStart = w.ServiceStart,
+                            ServiceEnd = w.ServiceEnd
+                        });
+                    }
+                }
             }
 
+            // 5. Update Skills
+            if (dto.SkillIds != null)
+            {
+                var distinctSkillIds = dto.SkillIds.Distinct().ToList();
 
-            // 5. Save changes
+                var skills = await _repository.GetSkillsByIdsAsync( distinctSkillIds);
+
+                if (skills.Count != distinctSkillIds.Count)
+                    throw new Exception("One or more selected skills are invalid.");
+
+                profile.JobSeekerProfileSkills.Clear();
+
+                foreach (var skill in skills)
+                {
+                    profile.JobSeekerProfileSkills.Add(
+                        new JobSeekerProfileSkill
+                        {
+                            Id = Guid.NewGuid(),
+                            JobSeekerProfileId = profile.Id,
+                            SkillId = skill.Id,
+                            Skill = skill
+                        });
+                }
+            }
+
+            // 6. Save Changes
             await _repository.UpdateJobSeekerProfileAsync(profile);
 
-            // 6. Return updated profile
+            // 7. Return Updated Profile
             return _mapper.Map<JobSeekerProfileDto>(profile);
         }
 
@@ -387,79 +377,63 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
             await _repository.UpdateQualificationAsync(existing);
         }
 
-        public async Task DeleteQualificationAsync(
-            Guid profileId, Guid qualificationId)
+        public async Task DeleteQualificationAsync( Guid profileId, Guid qualificationId)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            await _repository.DeleteQualificationAsync(
-                profileId, qualificationId);
+            await _repository.DeleteQualificationAsync( profileId, qualificationId);
         }
 
         // ========== WORK EXPERIENCES ==========
 
-        public async Task AddWorkExperienceAsync(
-            Guid profileId, WorkExperienceDto experience)
+        public async Task AddWorkExperienceAsync( Guid profileId, WorkExperienceDto experience)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            var workExperience =
-                _mapper.Map<WorkExperience>(experience);
+            var workExperience = _mapper.Map<WorkExperience>(experience);
 
             workExperience.Id = Guid.NewGuid();
             workExperience.JobSeekerProfileId = profileId;
 
-            await _repository.AddWorkExperienceToProfile(
-                profileId, workExperience);
+            await _repository.AddWorkExperienceToProfile(profileId, workExperience);
         }
 
-        public async Task<List<WorkExperienceDto>> GetWorkExperiencesAsync(
-            Guid profileId)
+        public async Task<List<WorkExperienceDto>> GetWorkExperiencesAsync(Guid profileId)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            var experiences =
-                await _repository.GetWorkExperiences(profileId);
+            var experiences =  await _repository.GetWorkExperiences(profileId);
 
             return _mapper.Map<List<WorkExperienceDto>>(experiences);
         }
 
-        public async Task UpdateWorkExperienceAsync(
-            Guid profileId,
-            Guid experienceId,
-            WorkExperienceDto experience)
+        public async Task UpdateWorkExperienceAsync( Guid profileId, Guid experienceId, WorkExperienceDto experience)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            var experiences =
-                await _repository.GetWorkExperiences(profileId);
+            var experiences = await _repository.GetWorkExperiences(profileId);
 
-            var existing = experiences
-                .FirstOrDefault(e => e.Id == experienceId);
+            var existing = experiences .FirstOrDefault(e => e.Id == experienceId);
 
             if (existing == null)
                 throw new Exception("Work experience not found.");
@@ -469,55 +443,32 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
             await _repository.UpdateWorkExperienceAsync(existing);
         }
 
-        public async Task DeleteWorkExperienceAsync(
-            Guid profileId, Guid experienceId)
+        public async Task DeleteWorkExperienceAsync( Guid profileId, Guid experienceId)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            await _repository.DeleteWorkExperienceAsync(
-                profileId, experienceId);
+            await _repository.DeleteWorkExperienceAsync( profileId, experienceId);
         }
 
         // ========== RESUME ==========
 
-        public async Task AddResumeAsync(
-            Guid profileId, ResumeDto resume)
-        {
-            var jobSeekerId = await GetCurrentJobSeekerIdAsync();
-
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
-
-            if (profile == null)
-                throw new Exception("Profile not found.");
-
-            if (profile.ResumeId != null)
-                throw new Exception("Resume already exists. Use update.");
-
-            var newResume = _mapper.Map<Resume>(resume);
-            newResume.Id = Guid.NewGuid();
-
-            await _repository.AddResumeAsync(profileId, newResume);
-        }
+      
 
         public async Task<ResumeResponseDto?> GetResumeAsync(Guid profileId)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds( jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
 
-            var resume =
-                await _repository.GetResumeByProfileIdAsync(profileId);
+            var resume =await _repository.GetResumeByProfileIdAsync(profileId);
 
             if (resume == null)
                 return null;
@@ -525,34 +476,30 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
             return _mapper.Map<ResumeResponseDto>(resume);
         }
 
-        public async Task UpdateResumeAsync(
-            Guid profileId, ResumeDto resume)
-        {
-            var jobSeekerId = await GetCurrentJobSeekerIdAsync();
+        //public async Task UpdateResumeAsync( Guid profileId, ResumeDto resume)
+        //{
+        //    var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+        //    var profile = await _repository.GetJobSeekerProfileByIds(jobSeekerId, profileId);
 
-            if (profile == null)
-                throw new Exception("Profile not found.");
+        //    if (profile == null)
+        //        throw new Exception("Profile not found.");
 
-            var existingResume =
-                await _repository.GetResumeByProfileIdAsync(profileId);
+        //    var existingResume = await _repository.GetResumeByProfileIdAsync(profileId);
 
-            if (existingResume == null)
-                throw new Exception("Resume not found.");
+        //    if (existingResume == null)
+        //        throw new Exception("Resume not found.");
 
-            _mapper.Map(resume, existingResume);
+        //    _mapper.Map(resume, existingResume);
 
-            await _repository.UpdateResumeAsync(profileId, existingResume);
-        }
+        //    await _repository.UpdateResumeAsync(profileId, existingResume);
+        //}
 
         public async Task DeleteResumeAsync(Guid profileId)
         {
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
-            var profile = await _repository.GetJobSeekerProfileByIds(
-                jobSeekerId, profileId);
+            var profile = await _repository.GetJobSeekerProfileByIds( jobSeekerId, profileId);
 
             if (profile == null)
                 throw new Exception("Profile not found.");
@@ -565,8 +512,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
                 throw new Exception("Please select a resume file.");
 
             // Check file extension
-            var extension = Path.GetExtension(dto.File.FileName)
-                .ToLowerInvariant();
+            var extension = Path.GetExtension(dto.File.FileName).ToLowerInvariant();
 
             var allowedExtensions = new[] { ".pdf", ".doc", ".docx" };
 
@@ -581,8 +527,7 @@ namespace JobPortalSystem.Domain.Services.Profile.Interfaces
             var jobSeekerId = await GetCurrentJobSeekerIdAsync();
 
             // Get profile
-            var profile = await _repository
-                .GetProfileByJobSeekerIdAsync(jobSeekerId);
+            var profile = await _repository .GetProfileByJobSeekerIdAsync(jobSeekerId);
 
             if (profile == null)
                 throw new Exception("JobSeeker profile not found.");
