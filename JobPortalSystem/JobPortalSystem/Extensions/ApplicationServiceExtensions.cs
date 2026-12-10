@@ -48,6 +48,10 @@ namespace JobPortalSystem.Extensions
 
             services.AddScoped<ICompanyUserService, CompanyUserService>();
 
+            services.AddScoped<IJobApplicationService, JobApplicationService>();
+
+            services.AddScoped<IInterviewService, InterviewService>();
+
 
             return services;
         }
