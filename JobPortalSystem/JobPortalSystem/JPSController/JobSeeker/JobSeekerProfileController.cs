@@ -1,5 +1,4 @@
-﻿using JobPortalSystem.Controllers;
-using JobPortalSystem.Domain.Services.Profile.DTOs;
+﻿using JobPortalSystem.Domain.Services.Profile.DTOs;
 using JobPortalSystem.Domain.Services.Profile.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
