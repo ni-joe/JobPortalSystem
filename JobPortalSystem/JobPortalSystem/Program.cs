@@ -19,7 +19,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Services
 builder.Services.AddApplicationServices(builder.Configuration);
 builder.Services.AddAutoMapper(typeof(AutoMapperProfile).Assembly);
-builder.Services.Configure<MailSettings>( builder.Configuration.GetSection("MailSettings"));
+builder.Services.Configure<MailSettings>(
+
+    builder.Configuration.GetSection("MailSettings"));
 
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
