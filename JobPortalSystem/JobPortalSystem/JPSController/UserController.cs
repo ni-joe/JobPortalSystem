@@ -1,5 +1,4 @@
-﻿using JobPortalSystem.Controllers;
-using JobPortalSystem.Domain.Services.Authuser.Interfaces;
+﻿using JobPortalSystem.Domain.Services.Authuser.Interfaces;
 using JobPortalSystem.Domain.Services.Login.DTOs;
 using JobPortalSystem.Domain.Services.Login.Interfaces;
 using JobPortalSystem.Domain.Services.SignUp.DTOs;

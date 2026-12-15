@@ -3,7 +3,7 @@ using JobPortalSystem.Domain.Services.JobProvider.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using System;
 
-namespace JobPortalSystem.Controllers.JobProvider
+namespace JobPortalSystem.JPSController.Jobprovider
 {
     [Route("api/[controller]")]
     [ApiController]

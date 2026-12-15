@@ -1,5 +1,4 @@
-﻿using JobPortalSystem.Controllers;
-using JobPortalSystem.Domain.Services.JobPortal.Dto;
+﻿using JobPortalSystem.Domain.Services.JobPortal.Dto;
 using JobPortalSystem.Domain.Services.JobPortal.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
