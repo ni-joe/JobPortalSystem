@@ -24,7 +24,7 @@ namespace JobPortalSystem.Domain.Services.Profile.DTOs
 
         public string? ProfileSummary { get; set; }
 
-        public int Role { get; set; }
+        public string Role { get; set; } = string.Empty;
 
         public List<QualificationDto> Qualifications { get; set; }
             = new();

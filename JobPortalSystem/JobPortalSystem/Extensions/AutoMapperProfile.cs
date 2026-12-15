@@ -53,10 +53,10 @@ namespace JobPortalSystem.Extensions
 
             CreateMap<Resume, ResumeDto>();
 
-            CreateMap<JobSeekerProfile, JobSeekerProfileDto>()
-           .ForMember(dest => dest.Skills,
-               opt => opt.MapFrom(src =>
-                   src.JobSeekerProfileSkills.Select(x => x.Skill)));
+           // CreateMap<JobSeekerProfile, JobSeekerProfileDto>()
+           //.ForMember(dest => dest.Skills,
+           //    opt => opt.MapFrom(src =>
+           //        src.JobSeekerProfileSkills.Select(x => x.Skill)));
             CreateMap<JobPost, JobDetailsDto>()
             .ForMember(d => d.LocationName,
                 o => o.MapFrom(s => s.Location.Name))
@@ -68,33 +68,62 @@ namespace JobPortalSystem.Extensions
          
             o => o.MapFrom(s => s.Industry.Name));
 
+            //        CreateMap<JobSeekerProfile, JobSeekerProfileDto>()
+            //.ForMember(dest => dest.UserName,
+            //    opt => opt.MapFrom(src =>
+            //        src.JobSeeker.SystemUser.AuthUser.UserName))
+
+            //.ForMember(dest => dest.FirstName,
+            //    opt => opt.MapFrom(src =>
+            //        src.JobSeeker.SystemUser.FirstName))
+
+            //.ForMember(dest => dest.LastName,
+            //    opt => opt.MapFrom(src =>
+            //        src.JobSeeker.SystemUser.LastName))
+
+            //.ForMember(dest => dest.Phone,
+            //    opt => opt.MapFrom(src =>
+            //        src.JobSeeker.SystemUser.Phone))
+
+            //.ForMember(dest => dest.Email,
+            //    opt => opt.MapFrom(src =>
+            //        src.JobSeeker.SystemUser.Email))
+
+            //.ForMember(dest => dest.Role,
+            //    opt => opt.MapFrom(src =>
+            //        (int)src.JobSeeker.SystemUser.Role))
+
+            //.ForMember(dest => dest.Skills,
+            //    opt => opt.MapFrom(src => src.JobSeekerProfileSkills));
             CreateMap<JobSeekerProfile, JobSeekerProfileDto>()
-    .ForMember(dest => dest.UserName,
-        opt => opt.MapFrom(src =>
-            src.JobSeeker.SystemUser.AuthUser.UserName))
 
-    .ForMember(dest => dest.FirstName,
-        opt => opt.MapFrom(src =>
-            src.JobSeeker.SystemUser.FirstName))
+            .ForMember(dest => dest.UserName,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.AuthUser.UserName))
 
-    .ForMember(dest => dest.LastName,
-        opt => opt.MapFrom(src =>
-            src.JobSeeker.SystemUser.LastName))
+            .ForMember(dest => dest.FirstName,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.FirstName))
 
-    .ForMember(dest => dest.Phone,
-        opt => opt.MapFrom(src =>
-            src.JobSeeker.SystemUser.Phone))
+            .ForMember(dest => dest.LastName,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.LastName))
 
-    .ForMember(dest => dest.Email,
-        opt => opt.MapFrom(src =>
-            src.JobSeeker.SystemUser.Email))
+            .ForMember(dest => dest.Phone,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.Phone))
 
-    .ForMember(dest => dest.Role,
-        opt => opt.MapFrom(src =>
-            (int)src.JobSeeker.SystemUser.Role))
-           
-    .ForMember(dest => dest.Skills,
-        opt => opt.MapFrom(src => src.JobSeekerProfileSkills));
+            .ForMember(dest => dest.Email,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.Email))
+
+            .ForMember(dest => dest.Role,
+                opt => opt.MapFrom(src =>
+                    src.JobSeeker.SystemUser.Role.ToString()))
+
+            .ForMember(dest => dest.Skills,
+                opt => opt.MapFrom(src =>
+                    src.JobSeekerProfileSkills));
 
             CreateMap<JobSeekerProfileSkill, SkillDto>()
                 .ForMember(dest => dest.SkillId,
